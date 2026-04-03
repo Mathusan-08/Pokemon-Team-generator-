@@ -1,0 +1,137 @@
+/* Background */
+body {
+  background: url("/pokemon-background.jpg");
+  background-size: cover;
+  background-position: center -250px;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+h1 {
+  font-size: 60px;
+  text-align: center;
+  font-family: "Comic Sans MS";
+}
+
+p {
+  font-size: 25px;
+  color: rgb(51, 0, 255);
+  text-align: center;
+}
+
+/* 🔥 SEARCH BAR + DROPDOWN CONTAINER */
+.search-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Search input */
+#searchBar {
+  width: 250px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid gray;
+}
+
+/* 🔥 DROPDOWN */
+#suggestions {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  background: white;
+  border: 1px solid gray;
+  border-radius: 5px;
+  z-index: 1000;
+  max-height: 150px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#suggestions div {
+  padding: 8px;
+  cursor: pointer;
+}
+
+#suggestions div:hover {
+  background: lightgray;
+}
+
+/* Buttons */
+button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #ff3b3b;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #cc0000;
+}
+
+/* Random Pokémon display */
+#pokemonResult {
+  width: 200px;
+  height: 200px;
+  border: 5px solid red;
+  padding: 10px;
+  margin: 20px auto;
+  text-align: center;
+  background: white;
+}
+
+/* Team list */
+#team {
+  text-align: center;
+  padding: 0;
+}
+
+#team li {
+  border: 2px solid black;
+  padding: 10px;
+  margin: 10px auto;
+  width: 250px;
+  background: white;
+  list-style: none;
+}
+
+/* 🔥 GRID FOR POKEMON BOXES */
+#pokemon1, #pokemon2, #pokemon3,
+#pokemon4, #pokemon5, #pokemon6 {
+  width: 250px;
+  height: 200px;
+  border: 3px solid black;
+  background: white;
+  display: flex;              
+  justify-content: center;
+  align-items: center;
+
+  margin: 10px;
+}
+
+/* Arrange boxes in grid */
+#pokemon1, #pokemon2, #pokemon3 {
+  display: inline-flex;
+}
+
+#pokemon4, #pokemon5, #pokemon6 {
+  display: inline-flex;
+}
+
+/* Container for all boxes (optional but cleaner) */
+body > div[id^="pokemon"] {
+  display: inline-flex;
+}
+
+/* 🔥 IMAGE STYLING */
+.pokemon-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

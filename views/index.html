@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pokemon team generator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+<h1>Pokemon team generator </h1>
+<p>Create your pokemon team with a random generator or manually search for one</p>
+<div class="search-container">
+  <form onsubmit="addPokemon(); return false;">
+    <input type="text" placeholder="Search..." id="searchBar">
+    <button type="submit">ADD</button>
+  </form>
+
+  <div id="suggestions"></div>
+</div>
+
+<button id="randomPokemon">Generate random pokemon</button>
+<div id ="pokemonResult"></div>
+<button onclick="addPokemon()" type="submit" id="generatedPokemon">ADD</button>
+<div id="suggestions"></div>
+
+<ul id = "team"></ul>
+
+<div id ="pokemon1"></div>
+<div id ="pokemon2"></div>
+<div id ="pokemon3"></div>
+<div id ="pokemon4"></div>
+<div id ="pokemon5"></div>
+<div id ="pokemon6"></div>
+
+<script src="/script.js"></script>
+</body>
+</html>
