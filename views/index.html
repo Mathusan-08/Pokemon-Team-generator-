@@ -9,6 +9,8 @@
 <h1>Pokemon team generator </h1>
 <p>Create your pokemon team with a random generator or manually search for one</p>
 <div class="search-container">
+  <!-- generally i prefer just giving forms and buttons IDs and then grabbing them in the JS
+   file using getElementByID, rather than inlining the function call in the HTML -->
   <form onsubmit="addPokemon(); return false;">
     <input type="text" placeholder="Search..." id="searchBar">
     <button type="submit">ADD</button>
@@ -19,6 +21,8 @@
 
 <button id="randomPokemon">Generate random pokemon</button>
 <div id ="pokemonResult"></div>
+<!-- similar to the above -- randomPokemon's onclick subscription is handled in the JS file
+ but generatedPokemon's onclick subscription is handled here. better to be consistent. -->
 <button onclick="addPokemon()" type="submit" id="generatedPokemon">ADD</button>
 <div id="suggestions"></div>
 

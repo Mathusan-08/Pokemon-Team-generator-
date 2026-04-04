@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
+// another option would be to make calls to the pokemon api
+// from your express server: https://pokeapi.co/
 const data = require('./data/pokemon.json');
 const pokemonList = data.pokemon;
 
@@ -54,11 +56,15 @@ router.post("/team/:name", (req, res) => { //post request adds pokemon to the te
         return res.status(404).json({ error: "Pokemon not found" });
     }
 
-    if (team.length >= 6) {
+    // i find it helpful to store these values in variables
+    // so that i can easily change them later if needed
+    // it also makes the code more self-documenting
+    // eg const MAX_TEAM_SIZE = 6;
+    if (team.length >= maxTeamSize) {
         return res.status(400).json({ 
             error: "Team full",
             teamSize: team.length,
-            maxSize: 6
+            maxSize: maxTeamSize
          });
     }
 
@@ -71,9 +77,12 @@ router.post("/team/:name", (req, res) => { //post request adds pokemon to the te
 
 router.delete("/team/:index", (req,res) =>{//delete request to remove a pokemon from the team
     const index = Number(req.params.index);
+    // nice error handling!
     if(!Number.isFinite(index) || index < 0 || index >= team.length){ 
         return res.status(400).json({ error: "Index invalid" }); }
     
+    // if removed isn't used, you can just splice without storing the
+    // result in a variable
     const removed = team.splice(index, 1);
     res.json({ 
         "team":team, 
